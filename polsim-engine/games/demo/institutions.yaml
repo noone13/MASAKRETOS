@@ -1,0 +1,293 @@
+# PolSim Engine - Demo Game Institutions
+# Instytucje dla gry Republika
+
+institutions:
+  # === WŁADZA WYKONAWCZA ===
+  - id: cabinet
+    name: Rada Ministrów
+    type: executive
+    loyalty: 70
+    efficiency: 60
+    corruption: 25
+    budget: 500
+    positions:
+      - id: prime_minister
+        name: Premier
+        rank: 10
+        powers:
+          - type: appoint
+            scope: ministers
+          - type: dismiss
+            scope: ministers
+          - type: allocate_budget
+          - type: legislate
+
+      - id: minister_interior
+        name: Minister Spraw Wewnętrznych
+        rank: 8
+        powers:
+          - type: arrest
+          - type: investigate
+          - type: command_troops
+            scope: police
+
+      - id: minister_finance
+        name: Minister Finansów
+        rank: 8
+        powers:
+          - type: allocate_budget
+          - type: legislate
+            scope: economy
+
+      - id: minister_defense
+        name: Minister Obrony
+        rank: 8
+        powers:
+          - type: command_troops
+            scope: military
+          - type: allocate_budget
+            scope: military
+
+      - id: minister_justice
+        name: Minister Sprawiedliwości
+        rank: 8
+        powers:
+          - type: appoint
+            scope: prosecutors
+          - type: pardon
+
+      - id: minister_foreign
+        name: Minister Spraw Zagranicznych
+        rank: 8
+        powers: []
+
+    hierarchy:
+      - positionId: prime_minister
+        subordinates:
+          - positionId: minister_interior
+            subordinates: []
+          - positionId: minister_finance
+            subordinates: []
+          - positionId: minister_defense
+            subordinates: []
+          - positionId: minister_justice
+            subordinates: []
+          - positionId: minister_foreign
+            subordinates: []
+
+  # === SŁUŻBY SPECJALNE ===
+  - id: intelligence
+    name: Agencja Wywiadu
+    type: intelligence
+    loyalty: 55
+    efficiency: 70
+    corruption: 35
+    budget: 100
+    positions:
+      - id: chief_intelligence
+        name: Szef Wywiadu
+        rank: 9
+        powers:
+          - type: investigate
+          - type: surveil
+
+      - id: deputy_intelligence
+        name: Zastępca Szefa Wywiadu
+        rank: 7
+        powers:
+          - type: investigate
+
+    hierarchy:
+      - positionId: chief_intelligence
+        subordinates:
+          - positionId: deputy_intelligence
+            subordinates: []
+
+  - id: counterintelligence
+    name: Kontrwywiad
+    type: intelligence
+    loyalty: 60
+    efficiency: 65
+    corruption: 30
+    budget: 80
+    positions:
+      - id: chief_counter
+        name: Szef Kontrwywiadu
+        rank: 9
+        powers:
+          - type: investigate
+          - type: arrest
+            scope: espionage
+
+  # === SIŁY PORZĄDKOWE ===
+  - id: police
+    name: Policja
+    type: police
+    loyalty: 60
+    efficiency: 55
+    corruption: 40
+    budget: 200
+    positions:
+      - id: police_chief
+        name: Komendant Główny Policji
+        rank: 8
+        powers:
+          - type: arrest
+          - type: investigate
+          - type: raid
+
+  - id: riot_police
+    name: Oddziały Prewencji
+    type: police
+    loyalty: 70
+    efficiency: 75
+    corruption: 25
+    budget: 50
+    positions:
+      - id: riot_commander
+        name: Dowódca Prewencji
+        rank: 7
+        powers:
+          - type: suppress
+
+  # === WOJSKO ===
+  - id: army
+    name: Siły Zbrojne
+    type: military
+    loyalty: 65
+    efficiency: 60
+    corruption: 20
+    budget: 400
+    positions:
+      - id: chief_of_staff
+        name: Szef Sztabu Generalnego
+        rank: 9
+        powers:
+          - type: command_troops
+          - type: mobilize
+          - type: deploy
+
+      - id: army_commander
+        name: Dowódca Wojsk Lądowych
+        rank: 8
+        powers:
+          - type: command_troops
+            scope: land
+          - type: deploy
+
+      - id: air_force_commander
+        name: Dowódca Sił Powietrznych
+        rank: 8
+        powers:
+          - type: command_troops
+            scope: air
+
+    hierarchy:
+      - positionId: chief_of_staff
+        subordinates:
+          - positionId: army_commander
+            subordinates: []
+          - positionId: air_force_commander
+            subordinates: []
+
+  # === WYMIAR SPRAWIEDLIWOŚCI ===
+  - id: courts
+    name: Sądy
+    type: judicial
+    loyalty: 50  # niezawisłe
+    efficiency: 45
+    corruption: 30
+    budget: 100
+    positions:
+      - id: chief_justice
+        name: Prezes Sądu Najwyższego
+        rank: 9
+        powers:
+          - type: veto
+            scope: unconstitutional
+
+  - id: prosecution
+    name: Prokuratura
+    type: judicial
+    loyalty: 55
+    efficiency: 50
+    corruption: 35
+    budget: 80
+    positions:
+      - id: attorney_general
+        name: Prokurator Generalny
+        rank: 9
+        powers:
+          - type: prosecute
+          - type: investigate
+
+      - id: special_prosecutor
+        name: Prokurator ds. Specjalnych
+        rank: 7
+        powers:
+          - type: prosecute
+            scope: politicians
+          - type: investigate
+
+  - id: constitutional_court
+    name: Trybunał Konstytucyjny
+    type: judicial
+    loyalty: 45
+    efficiency: 60
+    corruption: 15
+    budget: 20
+    positions:
+      - id: court_president
+        name: Prezes Trybunału
+        rank: 9
+        powers:
+          - type: veto
+            scope: unconstitutional
+
+  # === WŁADZA USTAWODAWCZA ===
+  - id: parliament
+    name: Parlament
+    type: legislative
+    loyalty: 50
+    efficiency: 40
+    corruption: 45
+    budget: 50
+    positions:
+      - id: speaker
+        name: Marszałek Sejmu
+        rank: 9
+        powers:
+          - type: legislate
+          - type: veto
+            scope: procedural
+
+  # === MEDIA PAŃSTWOWE ===
+  - id: state_media
+    name: Media państwowe
+    type: media
+    loyalty: 65
+    efficiency: 55
+    corruption: 40
+    budget: 80
+    positions:
+      - id: media_director
+        name: Dyrektor TVP
+        rank: 7
+        powers:
+          - type: censor
+
+  # === ADMINISTRACJA ===
+  - id: central_bank
+    name: Bank Centralny
+    type: economic
+    loyalty: 50  # formalnie niezależny
+    efficiency: 70
+    corruption: 20
+    budget: 0  # samofinansujący
+    positions:
+      - id: bank_governor
+        name: Prezes Banku Centralnego
+        rank: 9
+        powers:
+          - type: allocate_budget
+            scope: monetary_policy

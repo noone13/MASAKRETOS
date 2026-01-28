@@ -1,0 +1,85 @@
+# PolSim Engine - Demo Game Configuration
+# Przykładowa gra: Republika
+
+meta:
+  id: republika
+  name: Republika
+  version: "1.0.0"
+  author: PolSim Team
+  description: |
+    Zostałeś prezydentem małej republiki po upadku poprzedniego reżimu.
+    Twoje zadanie: utrzymać władzę i poprowadzić kraj ku stabilności.
+    Uważaj na ambitnych polityków, skorumpowanych urzędników i niezadowolone masy.
+
+settings:
+  start_year: 2025
+  turn_length: week  # day, week, month
+  max_turns: 520     # ~10 lat
+  difficulty: normal # easy, normal, hard, realistic
+
+# Warunki końca gry
+end_conditions:
+  victory:
+    - id: term_complete
+      name: Ukończenie kadencji
+      conditions:
+        - indicator: turn
+          op: ">="
+          value: 260  # 5 lat
+        - indicator: support
+          op: ">="
+          value: 40
+      message: |
+        Gratulacje! Ukończyłeś pełną kadencję z poparciem społecznym.
+        Republika jest stabilna dzięki Twoim rządom.
+
+    - id: total_control
+      name: Pełna kontrola
+      conditions:
+        - indicator: government_stability
+          op: ">="
+          value: 90
+        - indicator: support
+          op: ">="
+          value: 70
+        - indicator: opposition_power
+          op: "<="
+          value: 10
+      message: |
+        Osiągnąłeś pełną kontrolę nad republiką.
+        Twoja władza jest niepodważalna.
+
+  defeat:
+    - id: coup
+      name: Zamach stanu
+      conditions:
+        - indicator: military_loyalty
+          op: "<"
+          value: 20
+        - indicator: government_stability
+          op: "<"
+          value: 30
+      message: |
+        Wojsko przeprowadziło zamach stanu.
+        Twoje rządy dobiegły końca w huku broni.
+
+    - id: revolution
+      name: Rewolucja
+      conditions:
+        - indicator: support
+          op: "<"
+          value: 10
+        - indicator: unrest
+          op: ">="
+          value: 80
+      message: |
+        Masy wyszły na ulice. Rewolucja zmiotła Twój rząd.
+
+    - id: bankruptcy
+      name: Bankructwo
+      conditions:
+        - indicator: budget
+          op: "<="
+          value: -100
+      message: |
+        Państwo zbankrutowało. Międzynarodowi wierzyciele przejęli kontrolę.

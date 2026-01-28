@@ -1,0 +1,197 @@
+# PolSim Engine - Demo Game Agents
+# Agenci startowi dla gry Republika
+
+agents:
+  # === RZĄD ===
+  - id: minister_interior
+    name: Jan Kowalski
+    type: politician
+    attributes:
+      loyalty: 75
+      competence: 70
+      ambition: 45
+      courage: 60
+      corruptibility: 25
+    position: minister_interior
+    description: |
+      Lojalny minister spraw wewnętrznych. Były policjant, zna służby od środka.
+      Można mu zaufać, choć brakuje mu wizji.
+
+  - id: minister_finance
+    name: Maria Wiśniewska
+    type: bureaucrat
+    attributes:
+      loyalty: 65
+      competence: 85
+      ambition: 55
+      courage: 40
+      corruptibility: 15
+    position: minister_finance
+    description: |
+      Kompetentna ekonomistka. Dba o stabilność budżetu,
+      ale może być zbyt ostrożna w reformach.
+
+  - id: minister_defense
+    name: Gen. Stanisław Wójcik
+    type: military
+    attributes:
+      loyalty: 80
+      competence: 75
+      ambition: 35
+      courage: 90
+      corruptibility: 10
+    position: minister_defense
+    description: |
+      Stary wojskowy, wierny państwu ponad polityką.
+      Szanowany w armii, ale nieufny wobec cywilów.
+
+  - id: chief_intel
+    name: Andrzej Nowicki
+    type: intelligence
+    attributes:
+      loyalty: 55
+      competence: 80
+      ambition: 70
+      courage: 65
+      corruptibility: 40
+    position: chief_intelligence
+    description: |
+      Szef wywiadu. Wie wszystko o wszystkich.
+      Ambitny i niebezpieczny - trzymaj go blisko.
+
+  - id: attorney_general
+    name: Ewa Kamińska
+    type: judge
+    attributes:
+      loyalty: 60
+      competence: 90
+      ambition: 40
+      courage: 75
+      corruptibility: 5
+    position: attorney_general
+    description: |
+      Pryncypialna prokurator generalna. Nie daje się kupić ani zastraszyć.
+      Może być zarówno sojusznikiem jak i problemem.
+
+  # === OPOZYCJA ===
+  - id: opposition_leader
+    name: Paweł Zieliński
+    type: politician
+    attributes:
+      loyalty: 5
+      competence: 75
+      ambition: 95
+      courage: 80
+      corruptibility: 30
+    faction: opposition
+    description: |
+      Charyzmatyczny lider opozycji. Marzy o obaleniu Twojego rządu
+      i zajęciu Twojego miejsca.
+    relations:
+      - target: minister_interior
+        type: enemy
+        strength: -60
+
+  - id: oligarch
+    name: Roman Borkowski
+    type: businessman
+    attributes:
+      loyalty: 10
+      competence: 70
+      ambition: 80
+      courage: 35
+      corruptibility: 90
+    wealth: 100000
+    faction: oligarchs
+    description: |
+      Najbogatszy człowiek w kraju. Kontroluje media i ma wpływy w parlamencie.
+      Kupuje lojalność za pieniądze.
+
+  - id: general_coup
+    name: Gen. Krzysztof Marek
+    type: military
+    attributes:
+      loyalty: 20
+      competence: 85
+      ambition: 75
+      courage: 85
+      corruptibility: 25
+    description: |
+      Niebezpieczny generał z ambicjami. Szepcze wśród wojskowych
+      o "silnej ręce". Obserwuj go uważnie.
+    relations:
+      - target: minister_defense
+        type: rival
+        strength: -50
+
+  # === MEDIA ===
+  - id: journalist_critical
+    name: Anna Krawczyk
+    type: journalist
+    attributes:
+      loyalty: 15
+      competence: 80
+      ambition: 60
+      courage: 85
+      corruptibility: 10
+    description: |
+      Niezależna dziennikarka śledcza. Kopie pod Twoim rządem
+      szukając skandali. Niebezpieczna, ale trudna do uciszenia.
+
+  # === SPOŁECZEŃSTWO ===
+  - id: union_leader
+    name: Tomasz Mazur
+    type: activist
+    attributes:
+      loyalty: 30
+      competence: 65
+      ambition: 55
+      courage: 70
+      corruptibility: 35
+    faction: unions
+    description: |
+      Lider związków zawodowych. Może zorganizować strajki,
+      ale można z nim negocjować.
+
+  - id: bishop
+    name: Bp. Jerzy Piotrowski
+    type: religious
+    attributes:
+      loyalty: 45
+      competence: 60
+      ambition: 40
+      courage: 50
+      corruptibility: 15
+    faction: church
+    description: |
+      Wpływowy biskup. Kościół to potężna siła w społeczeństwie.
+      Jego błogosławieństwo wiele znaczy.
+
+# Szablony agentów (do generowania)
+agent_templates:
+  loyal_bureaucrat:
+    type: bureaucrat
+    attributes:
+      loyalty: [60, 80]       # losowy zakres
+      competence: [50, 70]
+      ambition: [20, 40]
+      courage: [30, 50]
+      corruptibility: [10, 30]
+
+  ambitious_politician:
+    type: politician
+    attributes:
+      loyalty: [30, 50]
+      competence: [60, 80]
+      ambition: [70, 90]
+      courage: [50, 70]
+      corruptibility: [30, 50]
+
+  corrupt_official:
+    type: bureaucrat
+    attributes:
+      loyalty: [20, 40]
+      competence: [40, 60]
+      ambition: [50, 70]
+      courage: [20, 40]
+      corruptibility: [70, 90]

@@ -1,0 +1,329 @@
+# PolSim Engine - Demo Game Indicators
+# Wskaźniki dla gry Republika
+
+indicators:
+  # === POLITYKA ===
+  - id: support
+    name: Poparcie społeczne
+    category: politics
+    value: 55
+    min: 0
+    max: 100
+    description: Poparcie dla Twojego rządu wśród obywateli
+    icon: support.svg
+    affects:
+      - target: government_stability
+        strength: 0.4
+        delay: 0
+      - target: opposition_power
+        strength: -0.3
+        delay: 1
+
+  - id: government_stability
+    name: Stabilność rządu
+    category: politics
+    value: 60
+    min: 0
+    max: 100
+    description: Spójność i funkcjonowanie aparatu rządowego
+    icon: stability.svg
+    affects:
+      - target: efficiency
+        strength: 0.3
+        delay: 0
+
+  - id: opposition_power
+    name: Siła opozycji
+    category: politics
+    value: 35
+    min: 0
+    max: 100
+    description: Wpływy i organizacja sił opozycyjnych
+    icon: opposition.svg
+    affects:
+      - target: support
+        strength: -0.2
+        delay: 1
+      - target: unrest
+        strength: 0.2
+        delay: 2
+
+  - id: legitimacy
+    name: Legitymizacja władzy
+    category: politics
+    value: 65
+    min: 0
+    max: 100
+    description: Postrzegana prawomocność Twojej władzy
+    icon: legitimacy.svg
+    affects:
+      - target: support
+        strength: 0.2
+        delay: 0
+      - target: military_loyalty
+        strength: 0.1
+        delay: 0
+
+  # === EKONOMIA ===
+  - id: budget
+    name: Budżet
+    category: economy
+    value: 50
+    min: -200
+    max: 200
+    description: Stan finansów państwa (mld zł)
+    icon: budget.svg
+
+  - id: gdp_growth
+    name: Wzrost PKB
+    category: economy
+    value: 3
+    min: -20
+    max: 20
+    description: Roczny wzrost gospodarczy (%)
+    icon: gdp.svg
+    affects:
+      - target: budget
+        strength: 0.5
+        delay: 2
+      - target: unemployment
+        strength: -0.3
+        delay: 1
+      - target: support
+        strength: 0.2
+        delay: 2
+
+  - id: unemployment
+    name: Bezrobocie
+    category: economy
+    value: 8
+    min: 0
+    max: 50
+    description: Stopa bezrobocia (%)
+    icon: unemployment.svg
+    affects:
+      - target: support
+        strength: -0.4
+        delay: 0
+      - target: unrest
+        strength: 0.3
+        delay: 1
+      - target: crime
+        strength: 0.2
+        delay: 2
+
+  - id: inflation
+    name: Inflacja
+    category: economy
+    value: 4
+    min: -10
+    max: 100
+    description: Roczna inflacja (%)
+    icon: inflation.svg
+    affects:
+      - target: support
+        strength: -0.3
+        delay: 0
+        condition: "inflation > 10"
+
+  - id: debt
+    name: Dług publiczny
+    category: economy
+    value: 45
+    min: 0
+    max: 200
+    description: Dług jako % PKB
+    icon: debt.svg
+
+  # === BEZPIECZEŃSTWO ===
+  - id: crime
+    name: Przestępczość
+    category: security
+    value: 25
+    min: 0
+    max: 100
+    description: Poziom przestępczości
+    icon: crime.svg
+    affects:
+      - target: support
+        strength: -0.2
+        delay: 0
+      - target: foreign_investment
+        strength: -0.1
+        delay: 1
+
+  - id: unrest
+    name: Niepokoje społeczne
+    category: security
+    value: 20
+    min: 0
+    max: 100
+    description: Poziom niezadowolenia i protestów
+    icon: unrest.svg
+    affects:
+      - target: support
+        strength: -0.3
+        delay: 0
+      - target: government_stability
+        strength: -0.2
+        delay: 0
+
+  - id: surveillance
+    name: Inwigilacja
+    category: security
+    value: 30
+    min: 0
+    max: 100
+    description: Poziom kontroli nad obywatelami
+    icon: surveillance.svg
+    affects:
+      - target: crime
+        strength: -0.2
+        delay: 1
+      - target: civil_liberties
+        strength: -0.3
+        delay: 0
+
+  # === WOJSKO ===
+  - id: military_loyalty
+    name: Lojalność wojska
+    category: military
+    value: 65
+    min: 0
+    max: 100
+    description: Lojalność sił zbrojnych wobec rządu
+    icon: military.svg
+
+  - id: military_strength
+    name: Siła wojska
+    category: military
+    value: 50
+    min: 0
+    max: 100
+    description: Zdolności bojowe armii
+    icon: army.svg
+
+  - id: military_morale
+    name: Morale wojska
+    category: military
+    value: 60
+    min: 0
+    max: 100
+    description: Duch bojowy żołnierzy
+    icon: morale.svg
+    affects:
+      - target: military_loyalty
+        strength: 0.2
+        delay: 0
+
+  # === PRAWO ===
+  - id: rule_of_law
+    name: Praworządność
+    category: law
+    value: 55
+    min: 0
+    max: 100
+    description: Przestrzeganie prawa i niezawisłość sądów
+    icon: law.svg
+    affects:
+      - target: foreign_investment
+        strength: 0.2
+        delay: 2
+      - target: corruption
+        strength: -0.2
+        delay: 1
+
+  - id: civil_liberties
+    name: Prawa obywatelskie
+    category: law
+    value: 60
+    min: 0
+    max: 100
+    description: Zakres wolności obywatelskich
+    icon: liberty.svg
+    affects:
+      - target: support
+        strength: 0.1
+        delay: 0
+        condition: "civil_liberties < 40"
+
+  # === SPOŁECZEŃSTWO ===
+  - id: education
+    name: Edukacja
+    category: society
+    value: 55
+    min: 0
+    max: 100
+    description: Jakość systemu edukacji
+    icon: education.svg
+    affects:
+      - target: gdp_growth
+        strength: 0.1
+        delay: 10  # efekt długoterminowy
+
+  - id: healthcare
+    name: Opieka zdrowotna
+    category: society
+    value: 50
+    min: 0
+    max: 100
+    description: Jakość służby zdrowia
+    icon: health.svg
+    affects:
+      - target: support
+        strength: 0.15
+        delay: 0
+
+  - id: corruption
+    name: Korupcja
+    category: society
+    value: 40
+    min: 0
+    max: 100
+    description: Poziom korupcji w państwie
+    icon: corruption.svg
+    affects:
+      - target: budget
+        strength: -0.2
+        delay: 0
+      - target: efficiency
+        strength: -0.3
+        delay: 0
+      - target: support
+        strength: -0.2
+        delay: 1
+      - target: foreign_investment
+        strength: -0.3
+        delay: 1
+
+  - id: efficiency
+    name: Efektywność administracji
+    category: society
+    value: 50
+    min: 0
+    max: 100
+    description: Sprawność działania urzędów
+    icon: efficiency.svg
+
+  # === DYPLOMACJA ===
+  - id: foreign_relations
+    name: Stosunki zagraniczne
+    category: diplomacy
+    value: 55
+    min: 0
+    max: 100
+    description: Ogólny stan relacji międzynarodowych
+    icon: diplomacy.svg
+
+  - id: foreign_investment
+    name: Inwestycje zagraniczne
+    category: diplomacy
+    value: 40
+    min: 0
+    max: 100
+    description: Poziom zagranicznych inwestycji
+    icon: investment.svg
+    affects:
+      - target: gdp_growth
+        strength: 0.2
+        delay: 1

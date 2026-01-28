@@ -1,0 +1,564 @@
+# PolSim Engine - Demo Game Events
+# Przykładowe eventy dla gry Republika
+
+events:
+  # === POLITYKA ===
+  - id: military_coup_threat
+    title: Pogłoski o puczu
+    description: |
+      Generałowie są niezadowoleni. Krążą plotki o spisku w koszarach.
+      Wywiad donosi o tajnych spotkaniach oficerów.
+    image: events/coup_threat.jpg
+
+    triggers:
+      conditions:
+        - indicator: military_loyalty
+          op: "<"
+          value: 30
+        - indicator: government_stability
+          op: "<"
+          value: 40
+      probability: 0.3
+      cooldown: 24
+      once: false
+      priority: 10
+
+    options:
+      - id: purge
+        text: Czystka w armii
+        tooltip: Usuń nielojalnych generałów
+        conditions:
+          - indicator: budget
+            op: ">="
+            value: 10
+        effects:
+          - type: indicator
+            target: military_loyalty
+            change: -20
+          - type: indicator
+            target: military_strength
+            change: -15
+          - type: indicator
+            target: budget
+            change: -10
+          - type: log
+            message: Przeprowadzono czystkę w armii. Kilku generałów aresztowanych.
+        chainEvents:
+          - eventId: generals_revenge
+            probability: 0.4
+            delay: 3
+
+      - id: raise_pay
+        text: Podwyżki dla wojska
+        tooltip: Drogie, ale bezpieczne
+        conditions:
+          - indicator: budget
+            op: ">="
+            value: 30
+        effects:
+          - type: indicator
+            target: budget
+            change: -30
+          - type: indicator
+            target: military_loyalty
+            change: +25
+          - type: indicator
+            target: military_morale
+            change: +15
+          - type: log
+            message: Wojsko otrzymało znaczące podwyżki. Nastroje się poprawiły.
+
+      - id: negotiate
+        text: Potajemne negocjacje
+        tooltip: Spróbuj przekonać spiskowców
+        effects:
+          - type: indicator
+            target: military_loyalty
+            change: +10
+          - type: indicator
+            target: legitimacy
+            change: -5
+          - type: log
+            message: Potajemne rozmowy z niezadowolonymi oficerami.
+        chainEvents:
+          - eventId: negotiation_leak
+            probability: 0.3
+            delay: 2
+
+      - id: ignore
+        text: Zignoruj
+        tooltip: Może się samo rozwiąże...
+        effects:
+          - type: indicator
+            target: military_loyalty
+            change: -5
+        chainEvents:
+          - eventId: military_coup
+            probability: 0.6
+            delay: 6
+            conditions:
+              - indicator: military_loyalty
+                op: "<"
+                value: 20
+
+  - id: workers_strike
+    title: Strajk robotników
+    description: |
+      Związki zawodowe ogłosiły strajk generalny w fabrykach.
+      Żądają podwyżek i lepszych warunków pracy.
+    image: events/strike.jpg
+
+    triggers:
+      conditions:
+        - indicator: unemployment
+          op: ">"
+          value: 15
+        - indicator: inflation
+          op: ">"
+          value: 10
+      probability: 0.4
+      cooldown: 12
+      priority: 5
+
+    options:
+      - id: give_in
+        text: Spełnij żądania
+        tooltip: Kosztowne, ale uspokoi sytuację
+        effects:
+          - type: indicator
+            target: budget
+            change: -25
+          - type: indicator
+            target: support
+            change: +15
+          - type: indicator
+            target: unrest
+            change: -20
+          - type: log
+            message: Rząd ustąpił przed żądaniami strajkujących.
+
+      - id: negotiate_union
+        text: Negocjuj
+        tooltip: Kompromis
+        effects:
+          - type: indicator
+            target: budget
+            change: -10
+          - type: indicator
+            target: support
+            change: +5
+          - type: indicator
+            target: unrest
+            change: -10
+          - type: log
+            message: Osiągnięto kompromis ze związkami.
+
+      - id: break_strike
+        text: Stłum strajk
+        tooltip: Użyj policji
+        conditions:
+          - institution: police
+            attribute: loyalty
+            op: ">="
+            value: 50
+        effects:
+          - type: indicator
+            target: unrest
+            change: +15
+          - type: indicator
+            target: support
+            change: -10
+          - type: indicator
+            target: civil_liberties
+            change: -5
+          - type: log
+            message: Policja rozbiła strajk. Kilka osób aresztowanych.
+
+  # === KORUPCJA ===
+  - id: corruption_scandal
+    title: Skandal korupcyjny
+    description: |
+      Dziennikarka odkryła dowody korupcji w ministerstwie.
+      Dokumenty trafiły do mediów. Opinia publiczna jest oburzona.
+    image: events/scandal.jpg
+
+    triggers:
+      conditions:
+        - indicator: corruption
+          op: ">"
+          value: 50
+      probability: 0.3
+      cooldown: 20
+      priority: 7
+
+    options:
+      - id: fire_minister
+        text: Zdymisjonuj winnego ministra
+        tooltip: Pokazowa odpowiedzialność
+        effects:
+          - type: indicator
+            target: support
+            change: +5
+          - type: indicator
+            target: corruption
+            change: -10
+          - type: indicator
+            target: government_stability
+            change: -10
+          - type: log
+            message: Minister podał się do dymisji w związku ze skandalem.
+
+      - id: investigation
+        text: Wszczęcie śledztwa
+        tooltip: Powolne, ale legalne
+        effects:
+          - type: indicator
+            target: rule_of_law
+            change: +5
+          - type: indicator
+            target: support
+            change: -5
+          - type: log
+            message: Prokuratura wszczęła śledztwo w sprawie korupcji.
+
+      - id: cover_up
+        text: Zatuszuj sprawę
+        tooltip: Ryzykowne
+        conditions:
+          - institution: state_media
+            attribute: loyalty
+            op: ">="
+            value: 60
+        effects:
+          - type: indicator
+            target: corruption
+            change: +10
+          - type: indicator
+            target: support
+            change: -15
+          - type: flag_set
+            target: covered_up_scandal
+          - type: log
+            message: Sprawa została wyciszona w mediach.
+        chainEvents:
+          - eventId: whistleblower
+            probability: 0.5
+            delay: 8
+
+      - id: blame_opposition
+        text: Oskarż opozycję o sfabrykowanie
+        tooltip: Propaganda
+        effects:
+          - type: indicator
+            target: opposition_power
+            change: +10
+          - type: indicator
+            target: legitimacy
+            change: -10
+          - type: log
+            message: Rząd oskarżył opozycję o sfabrykowanie dowodów.
+
+  # === EKONOMIA ===
+  - id: economic_crisis
+    title: Kryzys gospodarczy
+    description: |
+      Ekonomiści ostrzegają przed nadchodzącą recesją.
+      Inwestorzy wycofują kapitał, giełda spada.
+    image: events/crisis.jpg
+
+    triggers:
+      conditions:
+        - indicator: gdp_growth
+          op: "<"
+          value: -2
+        - indicator: debt
+          op: ">"
+          value: 80
+      probability: 0.5
+      cooldown: 30
+      priority: 9
+
+    options:
+      - id: austerity
+        text: Program oszczędnościowy
+        tooltip: Cięcia budżetowe
+        effects:
+          - type: indicator
+            target: budget
+            change: +30
+          - type: indicator
+            target: support
+            change: -20
+          - type: indicator
+            target: unrest
+            change: +15
+          - type: indicator
+            target: foreign_investment
+            change: +10
+          - type: log
+            message: Wprowadzono bolesne reformy oszczędnościowe.
+
+      - id: stimulus
+        text: Stymulacja gospodarcza
+        tooltip: Więcej wydatków
+        effects:
+          - type: indicator
+            target: budget
+            change: -40
+          - type: indicator
+            target: gdp_growth
+            change: +2
+          - type: indicator
+            target: unemployment
+            change: -3
+          - type: indicator
+            target: debt
+            change: +15
+          - type: log
+            message: Uruchomiono program stymulacyjny.
+
+      - id: imf_loan
+        text: Pożyczka z MFW
+        tooltip: Warunki zewnętrzne
+        effects:
+          - type: indicator
+            target: budget
+            change: +50
+          - type: indicator
+            target: debt
+            change: +25
+          - type: indicator
+            target: legitimacy
+            change: -15
+          - type: indicator
+            target: foreign_relations
+            change: -10
+          - type: flag_set
+            target: took_imf_loan
+          - type: log
+            message: Przyjęto pożyczkę z MFW z surowymi warunkami.
+
+  # === SPOŁECZEŃSTWO ===
+  - id: mass_protests
+    title: Masowe protesty
+    description: |
+      Tysiące ludzi wyszło na ulice. Domagają się zmian.
+      Sytuacja jest napięta.
+    image: events/protests.jpg
+
+    triggers:
+      conditions:
+        - indicator: unrest
+          op: ">="
+          value: 60
+        - indicator: support
+          op: "<"
+          value: 35
+      probability: 0.6
+      cooldown: 15
+      priority: 8
+
+    options:
+      - id: address_nation
+        text: Przemów do narodu
+        tooltip: Spróbuj uspokoić
+        effects:
+          - type: indicator
+            target: unrest
+            change: -10
+          - type: log
+            message: Prezydent wygłosił przemówienie do narodu.
+
+      - id: concessions
+        text: Ogłoś ustępstwa
+        tooltip: Daj ludziom coś
+        effects:
+          - type: indicator
+            target: unrest
+            change: -25
+          - type: indicator
+            target: support
+            change: +15
+          - type: indicator
+            target: legitimacy
+            change: -5
+          - type: log
+            message: Rząd ogłosił szereg ustępstw wobec protestujących.
+
+      - id: disperse
+        text: Rozpędź protesty
+        tooltip: Użyj siły
+        conditions:
+          - institution: riot_police
+            attribute: loyalty
+            op: ">="
+            value: 60
+        effects:
+          - type: indicator
+            target: unrest
+            change: +20
+          - type: indicator
+            target: support
+            change: -20
+          - type: indicator
+            target: civil_liberties
+            change: -15
+          - type: indicator
+            target: foreign_relations
+            change: -10
+          - type: log
+            message: Policja użyła siły do rozpędzenia protestów.
+        chainEvents:
+          - eventId: international_condemnation
+            probability: 0.7
+            delay: 1
+
+      - id: martial_law
+        text: Stan wyjątkowy
+        tooltip: Ostateczność
+        conditions:
+          - indicator: military_loyalty
+            op: ">="
+            value: 50
+        effects:
+          - type: indicator
+            target: unrest
+            change: -30
+          - type: indicator
+            target: support
+            change: -30
+          - type: indicator
+            target: civil_liberties
+            change: -30
+          - type: indicator
+            target: foreign_relations
+            change: -25
+          - type: indicator
+            target: legitimacy
+            change: -20
+          - type: flag_set
+            target: used_martial_law
+          - type: log
+            message: Wprowadzono stan wyjątkowy.
+
+  # === DYPLOMACJA ===
+  - id: foreign_pressure
+    title: Presja zagraniczna
+    description: |
+      Ambasador wielkiego mocarstwa żąda wyjaśnień w sprawie ostatnich działań rządu.
+      Grożą sankcjami.
+    image: events/diplomacy.jpg
+
+    triggers:
+      conditions:
+        - indicator: civil_liberties
+          op: "<"
+          value: 35
+        - indicator: foreign_relations
+          op: "<"
+          value: 40
+      probability: 0.4
+      cooldown: 20
+      priority: 6
+
+    options:
+      - id: comply
+        text: Ustąp
+        tooltip: Zrób co każą
+        effects:
+          - type: indicator
+            target: foreign_relations
+            change: +20
+          - type: indicator
+            target: civil_liberties
+            change: +10
+          - type: indicator
+            target: legitimacy
+            change: -10
+          - type: indicator
+            target: support
+            change: -10
+          - type: log
+            message: Rząd ustąpił pod presją zagraniczną.
+
+      - id: defy
+        text: Przeciwstaw się
+        tooltip: Obroń suwerenność
+        effects:
+          - type: indicator
+            target: foreign_relations
+            change: -20
+          - type: indicator
+            target: foreign_investment
+            change: -15
+          - type: indicator
+            target: support
+            change: +10
+          - type: indicator
+            target: legitimacy
+            change: +5
+          - type: log
+            message: Rząd odrzucił zagraniczną presję w obronie suwerenności.
+
+      - id: negotiate_quietly
+        text: Negocjuj po cichu
+        tooltip: Dyplomacja kuluarowa
+        effects:
+          - type: indicator
+            target: foreign_relations
+            change: +5
+          - type: log
+            message: Prowadzone są zakulisowe negocjacje z ambasadą.
+
+# === EVENTY ŁAŃCUCHOWE ===
+  - id: generals_revenge
+    title: Odwet generałów
+    description: |
+      Usunięci generałowie planują rewanż. Mają kontakty w armii.
+    triggers:
+      conditions: []  # tylko przez chain
+      probability: 0
+      once: true
+
+    options:
+      - id: arrest_them
+        text: Aresztuj ich
+        effects:
+          - type: indicator
+            target: military_loyalty
+            change: -10
+          - type: log
+            message: Spiskowcy aresztowani.
+
+      - id: exile
+        text: Wyślij na emigrację
+        effects:
+          - type: indicator
+            target: military_loyalty
+            change: +5
+          - type: log
+            message: Generałowie wyjechali z kraju.
+
+  - id: military_coup
+    title: Zamach stanu!
+    description: |
+      Czołgi na ulicach! Wojsko przejęło kontrolę nad stolicą.
+      To koniec...
+    triggers:
+      conditions: []
+      probability: 0
+      once: true
+
+    options:
+      - id: fight
+        text: Staw opór
+        effects:
+          - type: log
+            message: Próba oporu zakończyła się klęską.
+          # Game over triggered by end conditions
+
+      - id: surrender
+        text: Poddaj się
+        effects:
+          - type: log
+            message: Prezydent poddał się puczystom.
